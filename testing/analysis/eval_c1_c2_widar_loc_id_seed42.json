@@ -1,0 +1,65 @@
+{
+  "seed": 42,
+  "dummy": false,
+  "split_col": "loc_id",
+  "target_vals": [
+    5
+  ],
+  "checkpoint": "C:\\Users\\ASUS\\Documents\\Github\\wifi_scanning\\testing\\checkpoints\\relay_ib8_cross_loc_seed42.pt",
+  "gpu_name": "NVIDIA GeForce GTX 1650",
+  "train_minutes": 10.645436426003775,
+  "peak_vram_mb": 194.50830078125,
+  "target_rooms": [
+    2,
+    3
+  ],
+  "n_ref_per_room": 10,
+  "effective_delta": 0.9272706317901611,
+  "c1_disentanglement": {
+    "probe_zc_to_activity": 0.8813559322033898,
+    "probe_zd_to_activity": 0.17675544794188863,
+    "activity_chance_level": 0.16666666666666666,
+    "probe_zd_to_domain": 1.0,
+    "probe_zc_to_domain": 0.5351089588377724,
+    "empirical_hsic": 0.013143796473741531
+  },
+  "c2_memory_ablation": {
+    "acc_memory_free": 0.8520446096654275,
+    "f1_memory_free": 0.8513152390713108,
+    "acc_with_memory": 0.8542750929368029,
+    "f1_with_memory": 0.8537373572533354,
+    "delta_acc": 0.0022304832713754275,
+    "bootstrap_95ci": [
+      -0.0014869888475836923,
+      0.006691449814126393
+    ],
+    "mcnemar_p_value": 0.453125,
+    "mcnemar_wins_n10": 5,
+    "mcnemar_losses_n01": 2,
+    "cohens_g": 0.2142857142857143,
+    "per_room": {
+      "0": {
+        "n_eval": 440,
+        "acc_free": 0.8318181818181818,
+        "acc_mem": 0.8386363636363636,
+        "f1_free": 0.8313486944645497,
+        "f1_mem": 0.8382242701849577
+      },
+      "1": {
+        "n_eval": 315,
+        "acc_free": 0.8063492063492064,
+        "acc_mem": 0.8063492063492064,
+        "f1_free": 0.8056384511714012,
+        "f1_mem": 0.806075165698735
+      },
+      "2": {
+        "n_eval": 590,
+        "acc_free": 0.8915254237288136,
+        "acc_mem": 0.8915254237288136,
+        "f1_free": 0.8911441638761977,
+        "f1_mem": 0.8912420025060909
+      }
+    }
+  },
+  "c4_out_of_memory": null
+}

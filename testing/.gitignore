@@ -1,0 +1,26 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Datasets & large CSI binaries (Zero-leakage local data, do not commit to Git)
+data/widar_raw/*
+!data/widar_raw/.gitkeep
+data/widar_npy/*.npy
+data/*.dat
+data/*.pcap
+data/*.mat
+data/metadata.csv
+
+# Model checkpoints & logs
+checkpoints/*.pt
+checkpoints/*.pth
+wandb/
+mlruns/
+*.log

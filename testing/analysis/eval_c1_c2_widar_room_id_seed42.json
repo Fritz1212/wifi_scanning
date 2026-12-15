@@ -1,0 +1,89 @@
+{
+  "seed": 42,
+  "dummy": false,
+  "split_col": "room_id",
+  "target_vals": [
+    3
+  ],
+  "checkpoint": "C:\\Users\\ASUS\\Documents\\Github\\wifi_scanning\\testing\\checkpoints\\relay_ib8_cross_room_seed42.pt",
+  "gpu_name": "NVIDIA GeForce GTX 1650",
+  "train_minutes": 7.4332331617673235,
+  "peak_vram_mb": 194.51513671875,
+  "target_rooms": [
+    2,
+    3
+  ],
+  "n_ref_per_room": 10,
+  "effective_delta": 0.9563157963752746,
+  "c1_disentanglement": {
+    "probe_zc_to_activity": 0.7711111111111111,
+    "probe_zd_to_activity": 0.29,
+    "activity_chance_level": 0.16666666666666666,
+    "probe_zd_to_domain": 0.2833333333333333,
+    "probe_zc_to_domain": 0.36666666666666664,
+    "empirical_hsic": 0.049600742757320404
+  },
+  "c2_memory_ablation": {
+    "acc_memory_free": 0.7405900305188199,
+    "f1_memory_free": 0.7400945899058121,
+    "acc_with_memory": 0.7429637165140726,
+    "f1_with_memory": 0.7424345461999845,
+    "delta_acc": 0.0023736859952526723,
+    "bootstrap_95ci": [
+      -0.003051881993896166,
+      0.007799253984401511
+    ],
+    "mcnemar_p_value": 0.45702078541058977,
+    "mcnemar_wins_n10": 36,
+    "mcnemar_losses_n01": 29,
+    "cohens_g": 0.05384615384615388,
+    "per_room": {
+      "0": {
+        "n_eval": 589,
+        "acc_free": 0.7572156196943973,
+        "acc_mem": 0.7589134125636672,
+        "f1_free": 0.7564748731069124,
+        "f1_mem": 0.758637081562358
+      },
+      "1": {
+        "n_eval": 590,
+        "acc_free": 0.7135593220338983,
+        "acc_mem": 0.7220338983050848,
+        "f1_free": 0.7131996753251676,
+        "f1_mem": 0.7221048594907721
+      },
+      "2": {
+        "n_eval": 590,
+        "acc_free": 0.6966101694915254,
+        "acc_mem": 0.6898305084745763,
+        "f1_free": 0.693719927396398,
+        "f1_mem": 0.6871540423549032
+      },
+      "3": {
+        "n_eval": 590,
+        "acc_free": 0.7559322033898305,
+        "acc_mem": 0.7661016949152543,
+        "f1_free": 0.755195770205022,
+        "f1_mem": 0.7651428039562148
+      },
+      "4": {
+        "n_eval": 590,
+        "acc_free": 0.7796610169491526,
+        "acc_mem": 0.7779661016949152,
+        "f1_free": 0.7789884346618833,
+        "f1_mem": 0.7770654141523803
+      }
+    }
+  },
+  "c4_out_of_memory": {
+    "withheld_rooms": [
+      1,
+      2
+    ],
+    "delta": 0.9563157963752746,
+    "oom_flag_rate": 0.9914838709677419,
+    "in_memory_false_alarm_rate": 0.00033909799932180403,
+    "withheld_mean_max_sim": 0.82962566614151,
+    "in_memory_mean_max_sim": 0.9962496161460876
+  }
+}

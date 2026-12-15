@@ -1,0 +1,150 @@
+{
+  "split_col": "orient_id",
+  "source_vals": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "target_vals": [
+    5
+  ],
+  "domain_col": "room_id",
+  "seed": 0,
+  "gpu_name": "NVIDIA GeForce GTX 1650",
+  "n_eval": 1345,
+  "relay": {
+    "target_labels_required": 0,
+    "unlabeled_ref_windows": 30,
+    "train_minutes": 9.701250294844309,
+    "acc": 0.562081784386617,
+    "macro_f1": 0.5700768234981498
+  },
+  "baselines": {
+    "naive_cnn": {
+      "target_labels_required": 0,
+      "train_minutes": 2.216991913318634,
+      "acc": 0.5717472118959108,
+      "macro_f1": 0.5657205558818275,
+      "c1_probe_z_to_activity": 0.6634382566585957,
+      "c1_probe_z_to_domain": 0.9079903147699758,
+      "paired_vs_relay": {
+        "relay_minus_baseline": -0.009665427509293778,
+        "bootstrap_95ci": [
+          -0.04314126394052052,
+          0.0237918215613383
+        ],
+        "mcnemar_p_value": 0.5998178012859328,
+        "relay_wins_n10": 255,
+        "baseline_wins_n01": 268,
+        "cohens_g": -0.0124282982791587
+      }
+    },
+    "joint_ae": {
+      "target_labels_required": 0,
+      "train_minutes": 6.461366335550944,
+      "acc": 0.6319702602230484,
+      "macro_f1": 0.640898691766871,
+      "c1_probe_z_to_activity": 0.7820823244552058,
+      "c1_probe_z_to_domain": 0.9176755447941889,
+      "paired_vs_relay": {
+        "relay_minus_baseline": -0.06988847583643132,
+        "bootstrap_95ci": [
+          -0.09368029739776951,
+          -0.04609665427509291
+        ],
+        "mcnemar_p_value": 9.541666947802093e-09,
+        "relay_wins_n10": 87,
+        "baseline_wins_n01": 181,
+        "cohens_g": -0.17537313432835822
+      }
+    },
+    "dann_inv": {
+      "target_labels_required": 0,
+      "train_minutes": 5.0821621457735695,
+      "acc": 0.6304832713754647,
+      "macro_f1": 0.6377063421176213,
+      "c1_probe_z_to_activity": 0.7869249394673123,
+      "c1_probe_z_to_domain": 0.5811138014527845,
+      "paired_vs_relay": {
+        "relay_minus_baseline": -0.06840148698884763,
+        "bootstrap_95ci": [
+          -0.09368029739776951,
+          -0.04386617100371748
+        ],
+        "mcnemar_p_value": 8.81573628505921e-08,
+        "relay_wins_n10": 101,
+        "baseline_wins_n01": 193,
+        "cohens_g": -0.1564625850340136
+      }
+    },
+    "fewshot_1shot_proto": {
+      "target_labels_required": 6,
+      "adapt_seconds": 0.15800881385803223,
+      "acc": 0.4133828996282528,
+      "macro_f1": 0.3925698022302783,
+      "paired_vs_relay": {
+        "relay_minus_baseline": 0.14869888475836424,
+        "bootstrap_95ci": [
+          0.11598513011152412,
+          0.18066914498141268
+        ],
+        "mcnemar_p_value": 2.1394706710182375e-18,
+        "relay_wins_n10": 365,
+        "baseline_wins_n01": 165,
+        "cohens_g": 0.18867924528301883
+      }
+    },
+    "fewshot_1shot_ft": {
+      "target_labels_required": 6,
+      "adapt_seconds": 0.3578052520751953,
+      "acc": 0.5271375464684015,
+      "macro_f1": 0.5134134833843169,
+      "paired_vs_relay": {
+        "relay_minus_baseline": 0.03494423791821555,
+        "bootstrap_95ci": [
+          0.004442379182156078,
+          0.0654275092936803
+        ],
+        "mcnemar_p_value": 0.03093096747070163,
+        "relay_wins_n10": 251,
+        "baseline_wins_n01": 204,
+        "cohens_g": 0.05164835164835169
+      }
+    },
+    "fewshot_5shot_proto": {
+      "target_labels_required": 30,
+      "adapt_seconds": 0.14040565490722656,
+      "acc": 0.650375939849624,
+      "macro_f1": 0.6534774005777976,
+      "paired_vs_relay": {
+        "relay_minus_baseline": -0.0887218045112782,
+        "bootstrap_95ci": [
+          -0.11428571428571421,
+          -0.06315789473684219
+        ],
+        "mcnemar_p_value": 1.4839042641726933e-11,
+        "relay_wins_n10": 95,
+        "baseline_wins_n01": 213,
+        "cohens_g": -0.19155844155844154
+      }
+    },
+    "fewshot_5shot_ft": {
+      "target_labels_required": 30,
+      "adapt_seconds": 0.47666144371032715,
+      "acc": 0.6804511278195489,
+      "macro_f1": 0.6769907004468898,
+      "paired_vs_relay": {
+        "relay_minus_baseline": -0.11879699248120301,
+        "bootstrap_95ci": [
+          -0.14812030075187976,
+          -0.08796992481203014
+        ],
+        "mcnemar_p_value": 1.4067881564598642e-14,
+        "relay_wins_n10": 134,
+        "baseline_wins_n01": 292,
+        "cohens_g": -0.18544600938967137
+      }
+    }
+  }
+}

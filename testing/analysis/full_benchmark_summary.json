@@ -1,0 +1,400 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "protocols": {
+    "room_id": {
+      "n_eval_seeds": 5,
+      "n_base_seeds": 5,
+      "methods": {
+        "naive_cnn": {
+          "display": "Naive Supervised CNN",
+          "target_labels": "0",
+          "acc_mean": 16.927772126144454,
+          "acc_std": 1.999298338466142,
+          "acc_fmt": "16.93 $\\pm$ 2.00",
+          "f1_mean": 11.109212290082557,
+          "f1_std": 2.5497085087929587,
+          "f1_fmt": "11.11 $\\pm$ 2.55"
+        },
+        "fewshot_1shot_proto": {
+          "display": "Few-Shot 1-Shot (Proto)",
+          "target_labels": "6",
+          "acc_mean": 43.560528992878936,
+          "acc_std": 11.145228403154658,
+          "acc_fmt": "43.56 $\\pm$ 11.15",
+          "f1_mean": 41.49260462319247,
+          "f1_std": 11.709394119896341,
+          "f1_fmt": "41.49 $\\pm$ 11.71"
+        },
+        "fewshot_1shot_ft": {
+          "display": "Few-Shot 1-Shot (FT)",
+          "target_labels": "6",
+          "acc_mean": 57.28043404543913,
+          "acc_std": 4.009710173255341,
+          "acc_fmt": "57.28 $\\pm$ 4.01",
+          "f1_mean": 56.527385012383455,
+          "f1_std": 4.096888125599909,
+          "f1_fmt": "56.53 $\\pm$ 4.10"
+        },
+        "fewshot_5shot_proto": {
+          "display": "Few-Shot 5-Shot (Proto)",
+          "target_labels": "30",
+          "acc_mean": 71.01064564996241,
+          "acc_std": 2.030238277142696,
+          "acc_fmt": "71.01 $\\pm$ 2.03",
+          "f1_mean": 70.97681409605956,
+          "f1_std": 2.1022112804493562,
+          "f1_fmt": "70.98 $\\pm$ 2.10"
+        },
+        "fewshot_5shot_ft": {
+          "display": "Few-Shot 5-Shot (FT)",
+          "target_labels": "30",
+          "acc_mean": 65.51271986082239,
+          "acc_std": 3.053191941531732,
+          "acc_fmt": "65.51 $\\pm$ 3.05",
+          "f1_mean": 65.65327554090253,
+          "f1_std": 2.8775516176339564,
+          "f1_fmt": "65.65 $\\pm$ 2.88"
+        },
+        "joint_ae": {
+          "display": "Joint Autoencoder (SSL)",
+          "target_labels": "0",
+          "acc_mean": 73.27229569345542,
+          "acc_std": 0.8068822464905359,
+          "acc_fmt": "73.27 $\\pm$ 0.81",
+          "f1_mean": 73.23474188661241,
+          "f1_std": 0.8062657309910267,
+          "f1_fmt": "73.23 $\\pm$ 0.81"
+        },
+        "dann_inv": {
+          "display": "DANN-R Adversarial",
+          "target_labels": "0",
+          "acc_mean": 73.79450661241098,
+          "acc_std": 1.265021891275306,
+          "acc_fmt": "73.79 $\\pm$ 1.27",
+          "f1_mean": 73.76167135220389,
+          "f1_std": 1.2541382408647372,
+          "f1_fmt": "73.76 $\\pm$ 1.25"
+        },
+        "relay_free": {
+          "display": "RELAY (Memory-Free, C2)",
+          "target_labels": "0",
+          "acc_mean": 71.68531705662936,
+          "acc_std": 1.9616460229780597,
+          "acc_fmt": "71.69 $\\pm$ 1.96",
+          "f1_mean": 71.61008623034564,
+          "f1_std": 1.9940081363935405,
+          "f1_fmt": "71.61 $\\pm$ 1.99"
+        },
+        "relay_mem": {
+          "display": "RELAY (With Memory)",
+          "target_labels": "0 (ref)",
+          "acc_mean": 71.7463546965073,
+          "acc_std": 2.0461972397306063,
+          "acc_fmt": "71.75 $\\pm$ 2.05",
+          "f1_mean": 71.67181498985573,
+          "f1_std": 2.0783428604601513,
+          "f1_fmt": "71.67 $\\pm$ 2.08"
+        }
+      },
+      "c1": {
+        "zc_to_y": {
+          "mean": 76.26666666666667,
+          "std": 2.2202769263381614,
+          "fmt": "76.27 $\\pm$ 2.22"
+        },
+        "zd_to_y": {
+          "mean": 29.71111111111111,
+          "std": 2.2846778955510882,
+          "fmt": "29.71 $\\pm$ 2.28"
+        },
+        "zd_to_d": {
+          "mean": 27.400000000000002,
+          "std": 1.8351842508500071,
+          "fmt": "27.40 $\\pm$ 1.84"
+        },
+        "zc_to_d": {
+          "mean": 35.11111111111111,
+          "std": 3.151523245262851,
+          "fmt": "35.11 $\\pm$ 3.15"
+        },
+        "hsic": {
+          "mean": 0.06438246369361877,
+          "std": 0.02183687158246617,
+          "fmt": "0.0644 $\\pm$ 0.0218"
+        }
+      },
+      "c4": {
+        "oom_flag_rate": {
+          "mean": 99.66967741935484,
+          "std": 0.36101371900104995,
+          "fmt": "99.67 $\\pm$ 0.36"
+        },
+        "false_alarm_rate": {
+          "mean": 0.6171583587656833,
+          "std": 0.7830153894809958,
+          "fmt": "0.62 $\\pm$ 0.78"
+        },
+        "delta": {
+          "mean": 0.9631827521324159,
+          "std": 0.007795654548855101,
+          "fmt": "0.9632 $\\pm$ 0.0078"
+        }
+      }
+    },
+    "loc_id": {
+      "n_eval_seeds": 5,
+      "n_base_seeds": 5,
+      "methods": {
+        "naive_cnn": {
+          "display": "Naive Supervised CNN",
+          "target_labels": "0",
+          "acc_mean": 63.5092936802974,
+          "acc_std": 2.9676512635743264,
+          "acc_fmt": "63.51 $\\pm$ 2.97",
+          "f1_mean": 63.33256110230827,
+          "f1_std": 2.929693688874799,
+          "f1_fmt": "63.33 $\\pm$ 2.93"
+        },
+        "fewshot_1shot_proto": {
+          "display": "Few-Shot 1-Shot (Proto)",
+          "target_labels": "6",
+          "acc_mean": 74.09665427509294,
+          "acc_std": 9.59548614877091,
+          "acc_fmt": "74.10 $\\pm$ 9.60",
+          "f1_mean": 73.30447885804683,
+          "f1_std": 10.717663149693358,
+          "f1_fmt": "73.30 $\\pm$ 10.72"
+        },
+        "fewshot_1shot_ft": {
+          "display": "Few-Shot 1-Shot (FT)",
+          "target_labels": "6",
+          "acc_mean": 75.89591078066913,
+          "acc_std": 7.402792936792063,
+          "acc_fmt": "75.90 $\\pm$ 7.40",
+          "f1_mean": 75.75973329955572,
+          "f1_std": 7.636230076031987,
+          "f1_fmt": "75.76 $\\pm$ 7.64"
+        },
+        "fewshot_5shot_proto": {
+          "display": "Few-Shot 5-Shot (Proto)",
+          "target_labels": "30",
+          "acc_mean": 85.77538737664598,
+          "acc_std": 3.2699309878746083,
+          "acc_fmt": "85.78 $\\pm$ 3.27",
+          "f1_mean": 85.69726654657079,
+          "f1_std": 3.336618100764625,
+          "f1_fmt": "85.70 $\\pm$ 3.34"
+        },
+        "fewshot_5shot_ft": {
+          "display": "Few-Shot 5-Shot (FT)",
+          "target_labels": "30",
+          "acc_mean": 81.47641012643969,
+          "acc_std": 3.1354839603792204,
+          "acc_fmt": "81.48 $\\pm$ 3.14",
+          "f1_mean": 81.43561111139394,
+          "f1_std": 3.2566933760334824,
+          "f1_fmt": "81.44 $\\pm$ 3.26"
+        },
+        "joint_ae": {
+          "display": "Joint Autoencoder (SSL)",
+          "target_labels": "0",
+          "acc_mean": 87.82156133828997,
+          "acc_std": 1.8169275710460584,
+          "acc_fmt": "87.82 $\\pm$ 1.82",
+          "f1_mean": 87.81567489085187,
+          "f1_std": 1.8074363395614887,
+          "f1_fmt": "87.82 $\\pm$ 1.81"
+        },
+        "dann_inv": {
+          "display": "DANN-R Adversarial",
+          "target_labels": "0",
+          "acc_mean": 87.03345724907064,
+          "acc_std": 2.0236164563514074,
+          "acc_fmt": "87.03 $\\pm$ 2.02",
+          "f1_mean": 87.01021050015127,
+          "f1_std": 2.0086295856617844,
+          "f1_fmt": "87.01 $\\pm$ 2.01"
+        },
+        "relay_free": {
+          "display": "RELAY (Memory-Free, C2)",
+          "target_labels": "0",
+          "acc_mean": 86.8550185873606,
+          "acc_std": 2.0323389815042248,
+          "acc_fmt": "86.86 $\\pm$ 2.03",
+          "f1_mean": 86.83692543402323,
+          "f1_std": 2.0149502852037906,
+          "f1_fmt": "86.84 $\\pm$ 2.01"
+        },
+        "relay_mem": {
+          "display": "RELAY (With Memory)",
+          "target_labels": "0 (ref)",
+          "acc_mean": 87.09293680297398,
+          "acc_std": 1.9220445345293942,
+          "acc_fmt": "87.09 $\\pm$ 1.92",
+          "f1_mean": 87.08418601529753,
+          "f1_std": 1.9161345756397212,
+          "f1_fmt": "87.08 $\\pm$ 1.92"
+        }
+      },
+      "c1": {
+        "zc_to_y": {
+          "mean": 85.56900726392251,
+          "std": 1.9491149440676123,
+          "fmt": "85.57 $\\pm$ 1.95"
+        },
+        "zd_to_y": {
+          "mean": 19.903147699757866,
+          "std": 1.862991192413689,
+          "fmt": "19.90 $\\pm$ 1.86"
+        },
+        "zd_to_d": {
+          "mean": 100.0,
+          "std": 0.0,
+          "fmt": "100.00 $\\pm$ 0.00"
+        },
+        "zc_to_d": {
+          "mean": 55.78692493946731,
+          "std": 2.785029953416099,
+          "fmt": "55.79 $\\pm$ 2.79"
+        },
+        "hsic": {
+          "mean": 0.012924602814018726,
+          "std": 0.001852685939037123,
+          "fmt": "0.0129 $\\pm$ 0.0019"
+        }
+      },
+      "c4": {}
+    },
+    "orient_id": {
+      "n_eval_seeds": 5,
+      "n_base_seeds": 5,
+      "methods": {
+        "naive_cnn": {
+          "display": "Naive Supervised CNN",
+          "target_labels": "0",
+          "acc_mean": 58.111524163568774,
+          "acc_std": 1.340972116061929,
+          "acc_fmt": "58.11 $\\pm$ 1.34",
+          "f1_mean": 57.6762958527545,
+          "f1_std": 1.1842586424585644,
+          "f1_fmt": "57.68 $\\pm$ 1.18"
+        },
+        "fewshot_1shot_proto": {
+          "display": "Few-Shot 1-Shot (Proto)",
+          "target_labels": "6",
+          "acc_mean": 29.79925650557621,
+          "acc_std": 7.995140935310381,
+          "acc_fmt": "29.80 $\\pm$ 8.00",
+          "f1_mean": 29.641291712473272,
+          "f1_std": 7.984180616280375,
+          "f1_fmt": "29.64 $\\pm$ 7.98"
+        },
+        "fewshot_1shot_ft": {
+          "display": "Few-Shot 1-Shot (FT)",
+          "target_labels": "6",
+          "acc_mean": 54.09665427509294,
+          "acc_std": 6.406273441662503,
+          "acc_fmt": "54.10 $\\pm$ 6.41",
+          "f1_mean": 53.87408131663395,
+          "f1_std": 6.679235780951961,
+          "f1_fmt": "53.87 $\\pm$ 6.68"
+        },
+        "fewshot_5shot_proto": {
+          "display": "Few-Shot 5-Shot (Proto)",
+          "target_labels": "30",
+          "acc_mean": 60.19033740807392,
+          "acc_std": 4.893564140993344,
+          "acc_fmt": "60.19 $\\pm$ 4.89",
+          "f1_mean": 60.03596008895278,
+          "f1_std": 5.332410427138928,
+          "f1_fmt": "60.04 $\\pm$ 5.33"
+        },
+        "fewshot_5shot_ft": {
+          "display": "Few-Shot 5-Shot (FT)",
+          "target_labels": "30",
+          "acc_mean": 67.22676353805863,
+          "acc_std": 2.39882612534968,
+          "acc_fmt": "67.23 $\\pm$ 2.40",
+          "f1_mean": 67.3500071801531,
+          "f1_std": 2.2272018755988507,
+          "f1_fmt": "67.35 $\\pm$ 2.23"
+        },
+        "joint_ae": {
+          "display": "Joint Autoencoder (SSL)",
+          "target_labels": "0",
+          "acc_mean": 61.174721189591075,
+          "acc_std": 2.0125228102561348,
+          "acc_fmt": "61.17 $\\pm$ 2.01",
+          "f1_mean": 62.0047386472098,
+          "f1_std": 2.0224355517838593,
+          "f1_fmt": "62.00 $\\pm$ 2.02"
+        },
+        "dann_inv": {
+          "display": "DANN-R Adversarial",
+          "target_labels": "0",
+          "acc_mean": 62.45353159851301,
+          "acc_std": 0.9877568963261285,
+          "acc_fmt": "62.45 $\\pm$ 0.99",
+          "f1_mean": 63.242172311375775,
+          "f1_std": 1.0513924296621144,
+          "f1_fmt": "63.24 $\\pm$ 1.05"
+        },
+        "relay_free": {
+          "display": "RELAY (Memory-Free, C2)",
+          "target_labels": "0",
+          "acc_mean": 58.70631970260223,
+          "acc_std": 2.323107785704244,
+          "acc_fmt": "58.71 $\\pm$ 2.32",
+          "f1_mean": 59.4941367911638,
+          "f1_std": 2.383832074381705,
+          "f1_fmt": "59.49 $\\pm$ 2.38"
+        },
+        "relay_mem": {
+          "display": "RELAY (With Memory)",
+          "target_labels": "0 (ref)",
+          "acc_mean": 58.631970260223056,
+          "acc_std": 2.2985884957005083,
+          "acc_fmt": "58.63 $\\pm$ 2.30",
+          "f1_mean": 59.468495364109344,
+          "f1_std": 2.3823429899365283,
+          "f1_fmt": "59.47 $\\pm$ 2.38"
+        }
+      },
+      "c1": {
+        "zc_to_y": {
+          "mean": 75.06053268765133,
+          "std": 2.5567448041093064,
+          "fmt": "75.06 $\\pm$ 2.56"
+        },
+        "zd_to_y": {
+          "mean": 18.498789346246973,
+          "std": 2.8984982569773203,
+          "fmt": "18.50 $\\pm$ 2.90"
+        },
+        "zd_to_d": {
+          "mean": 99.90314769975785,
+          "std": 0.216568327118626,
+          "fmt": "99.90 $\\pm$ 0.22"
+        },
+        "zc_to_d": {
+          "mean": 58.25665859564164,
+          "std": 2.249341242129509,
+          "fmt": "58.26 $\\pm$ 2.25"
+        },
+        "hsic": {
+          "mean": 0.01046451497823,
+          "std": 0.0018177315558590955,
+          "fmt": "0.0105 $\\pm$ 0.0018"
+        }
+      },
+      "c4": {}
+    }
+  },
+  "total_gpu_hours": 5.349
+}

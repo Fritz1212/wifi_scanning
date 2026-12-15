@@ -1,0 +1,25 @@
+% Auto-generated from testing/analysis/full_benchmark_summary.json
+% Seeds: [0, 1, 2, 3, 4] | Total GPU Hours: 5.35 h
+
+% === TABLE 1: Main Cross-Domain Comparison (Accuracy %) ===
+\begin{table}[t]
+\centering
+\caption{Cross-domain gesture recognition accuracy (\%) on Widar3.0 (6 gestures, single receiver \texttt{rx1}).}
+\label{tab:main_results}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Method} & \textbf{Tgt Labels} & \textbf{Cross-Room} & \textbf{Cross-Loc} & \textbf{Cross-Orient} \\
+\midrule
+Naive Supervised CNN & 0 & 16.93 $\pm$ 2.00 & 63.51 $\pm$ 2.97 & 58.11 $\pm$ 1.34 \\
+Few-Shot 1-Shot (Proto) & 6 & 43.56 $\pm$ 11.15 & 74.10 $\pm$ 9.60 & 29.80 $\pm$ 8.00 \\
+Few-Shot 1-Shot (FT) & 6 & 57.28 $\pm$ 4.01 & 75.90 $\pm$ 7.40 & 54.10 $\pm$ 6.41 \\
+Few-Shot 5-Shot (Proto) & 30 & 71.01 $\pm$ 2.03 & 85.78 $\pm$ 3.27 & 60.19 $\pm$ 4.89 \\
+Few-Shot 5-Shot (FT) & 30 & 65.51 $\pm$ 3.05 & 81.48 $\pm$ 3.14 & 67.23 $\pm$ 2.40 \\
+Joint Autoencoder (SSL) & 0 & 73.27 $\pm$ 0.81 & 87.82 $\pm$ 1.82 & 61.17 $\pm$ 2.01 \\
+DANN-R Adversarial & 0 & 73.79 $\pm$ 1.27 & 87.03 $\pm$ 2.02 & 62.45 $\pm$ 0.99 \\
+RELAY (Memory-Free, C2) & 0 & 71.69 $\pm$ 1.96 & 86.86 $\pm$ 2.03 & 58.71 $\pm$ 2.32 \\
+\midrule
+\textbf{RELAY (With Memory)} & 0 (ref) & 71.75 $\pm$ 2.05 & 87.09 $\pm$ 1.92 & 58.63 $\pm$ 2.30 \\
+\bottomrule
+\end{tabular}
+\end{table}

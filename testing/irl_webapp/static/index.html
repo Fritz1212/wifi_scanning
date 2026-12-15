@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wi-Fi Room Presence · RELAY</title>
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --subtle: #9ca3af;
+      --blue: #1a56db;
+      --green: #059669;
+      --amber: #d97706;
+      --red: #dc2626;
+      --border: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    /* Main minimalist card matching reference screenshot */
+    .card {
+      width: 100%;
+      max-width: 470px;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+      padding: 46px 36px 40px;
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card.occupied {
+      box-shadow: 0 18px 46px rgba(5, 150, 105, 0.14), 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .count {
+      font-size: 92px;
+      line-height: 1.0;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 18px;
+      font-variant-numeric: tabular-nums;
+      transition: color 0.25s ease, transform 0.2s ease;
+    }
+
+    .count.occupied {
+      color: var(--green);
+    }
+
+    .count.calibrating {
+      color: var(--amber);
+    }
+
+    .status {
+      font-size: 21px;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 22px;
+      min-height: 28px;
+    }
+
+    .meta {
+      font-size: 13px;
+      color: var(--subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+      margin-right: 2px;
+    }
+
+    .dot.offline { background: var(--red); }
+
+    .oom-badge {
+      margin-top: 14px;
+      display: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .oom-badge.visible { display: inline-block; }
+
+    /* Subtle toolbar beneath main card */
+    .toolbar {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      max-width: 470px;
+      width: 100%;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.85);
+      color: #374151;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      color: #111827;
+    }
+
+    .btn.primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+    }
+
+    .btn.primary:hover {
+      background: #1e40af;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Collapsible live diagnostics panel (hidden by default so UI matches screenshot cleanly) */
+    .drawer {
+      display: none;
+      margin-top: 14px;
+      width: 100%;
+      max-width: 470px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      font-size: 13px;
+      color: #374151;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .drawer.open { display: block; }
+
+    .drawer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .drawer label {
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    select, input[type="text"] {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 12.5px;
+      color: var(--text);
+      background: #f9fafb;
+    }
+
+    input[type="range"] {
+      width: 150px;
+      accent-color: var(--blue);
+    }
+
+    canvas#spark {
+      width: 100%;
+      height: 76px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: block;
+      margin: 8px 0 12px;
+    }
+
+    .ap-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .ap-table th, .ap-table td {
+      text-align: left;
+      padding: 5px 6px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .ap-table th {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .err-box {
+      display: none;
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #fef2f2;
+      color: #991b1b;
+      font-size: 12px;
+    }
+
+    .err-box.visible { display: block; }
+
+    .demo-bar {
+      display: none;
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #eff6ff;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .demo-bar.visible { display: flex; }
+  </style>
+</head>
+<body>
+
+  <main class="card" id="mainCard">
+    <div class="eyebrow">PEOPLE IN THIS ROOM</div>
+    <div class="count" id="peopleCount">0</div>
+    <div class="status" id="statusText">No one is in the room</div>
+    <div class="meta">
+      <span class="dot" id="connDot"></span>
+      <span id="metaText">Connecting…</span>
+    </div>
+    <div class="oom-badge" id="oomBadge">Out-of-Memory layout shift detected — recalibrate room</div>
+  </main>
+
+  <div class="toolbar">
+    <button class="btn primary" id="btnCalib">Calibrate Empty Room (10s)</button>
+    <button class="btn" id="btnToggleDrawer">Live Signal &amp; Settings</button>
+  </div>
+
+  <section class="drawer" id="drawer">
+    <div class="err-box" id="errBox"></div>
+
+    <div class="drawer-row">
+      <label for="modeSelect">Signal Source</label>
+      <select id="modeSelect">
+        <option value="windows_wifi">Windows Wi-Fi (Live RSSI)</option>
+        <option value="esp32_csi">ESP32 CSI (USB Serial)</option>
+        <option value="widar_demo">Widar3.0 CSI Replay (Demo)</option>
+      </select>
+    </div>
+
+    <div class="drawer-row" id="comRow" style="display:none;">
+      <label for="comInput">ESP32 COM Port</label>
+      <input type="text" id="comInput" placeholder="e.g. COM3 (auto if blank)" />
+    </div>
+
+    <div class="demo-bar" id="demoBar">
+      <span style="font-size:12px;font-weight:600;color:#1e40af;">Widar3.0 Demo Toggle</span>
+      <button class="btn" id="btnDemoToggle">Simulate Person Entering</button>
+    </div>
+
+    <div class="drawer-row">
+      <label for="sensSlider">Sensitivity (<span id="sensVal">1.0x</span>)</label>
+      <input type="range" id="sensSlider" min="0.4" max="2.5" step="0.1" value="1.0" />
+    </div>
+
+    <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#6b7280;">
+      <span>Motion Score: <strong id="scoreVal">0.00</strong> (Threshold: <span id="threshVal">1.65</span>)</span>
+      <span id="calibBadge">Auto baseline</span>
+    </div>
+    <canvas id="spark" width="420" height="76"></canvas>
+
+    <table class="ap-table">
+      <thead>
+        <tr>
+          <th>Access Point</th>
+          <th>RSSI</th>
+          <th>Baseline</th>
+          <th>Delta</th>
+        </tr>
+      </thead>
+      <tbody id="apBody">
+        <tr><td colspan="4" style="color:#9ca3af;">Scanning…</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <script>
+    const mainCard = document.getElementById("mainCard");
+    const peopleCountEl = document.getElementById("peopleCount");
+    const statusTextEl = document.getElementById("statusText");
+    const metaTextEl = document.getElementById("metaText");
+    const connDotEl = document.getElementById("connDot");
+    const oomBadgeEl = document.getElementById("oomBadge");
+    const btnCalib = document.getElementById("btnCalib");
+    const btnToggleDrawer = document.getElementById("btnToggleDrawer");
+    const drawer = document.getElementById("drawer");
+    const modeSelect = document.getElementById("modeSelect");
+    const comRow = document.getElementById("comRow");
+    const comInput = document.getElementById("comInput");
+    const demoBar = document.getElementById("demoBar");
+    const btnDemoToggle = document.getElementById("btnDemoToggle");
+    const sensSlider = document.getElementById("sensSlider");
+    const sensVal = document.getElementById("sensVal");
+    const scoreVal = document.getElementById("scoreVal");
+    const threshVal = document.getElementById("threshVal");
+    const calibBadge = document.getElementById("calibBadge");
+    const errBox = document.getElementById("errBox");
+    const apBody = document.getElementById("apBody");
+    const sparkCanvas = document.getElementById("spark");
+    const ctx = sparkCanvas.getContext("2d");
+
+    let currentDemoOccupied = false;
+
+    btnToggleDrawer.addEventListener("click", () => {
+      drawer.classList.toggle("open");
+    });
+
+    btnCalib.addEventListener("click", async () => {
+      await fetch("/api/calibrate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ duration_sec: 10 })
+      });
+    });
+
+    async function pushConfig(payload) {
+      await fetch("/api/config", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    modeSelect.addEventListener("change", () => {
+      pushConfig({ mode: modeSelect.value, com_port: comInput.value });
+    });
+
+    comInput.addEventListener("change", () => {
+      pushConfig({ com_port: comInput.value });
+    });
+
+    sensSlider.addEventListener("input", () => {
+      sensVal.textContent = `${parseFloat(sensSlider.value).toFixed(1)}x`;
+    });
+    sensSlider.addEventListener("change", () => {
+      pushConfig({ sensitivity: parseFloat(sensSlider.value) });
+    });
+
+    btnDemoToggle.addEventListener("click", () => {
+      currentDemoOccupied = !currentDemoOccupied;
+      pushConfig({ demo_occupied: currentDemoOccupied });
+    });
+
+    function drawSpark(history, threshold) {
+      const w = sparkCanvas.width;
+      const h = sparkCanvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const maxY = Math.max(threshold * 2.2, ...history, 2.5);
+
+      // Threshold dashed line
+      const ty = h - (threshold / maxY) * (h - 12) - 6;
+      ctx.strokeStyle = "#f59e0b";
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(0, ty);
+      ctx.lineTo(w, ty);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      if (history.length < 2) return;
+      ctx.strokeStyle = "#1a56db";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      history.forEach((val, i) => {
+        const x = (i / Math.max(1, history.length - 1)) * w;
+        const y = h - (Math.min(val, maxY) / maxY) * (h - 12) - 6;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    }
+
+    function render(state) {
+      const n = state.people_count || 0;
+      peopleCountEl.textContent = n >= 2 ? "2+" : String(n);
+      statusTextEl.textContent = state.status_text || "No one is in the room";
+      metaTextEl.textContent = `Updated ${state.updated_at} \u00b7 ${state.footer_source}`;
+
+      peopleCountEl.classList.toggle("occupied", n > 0 && !state.calibrating);
+      peopleCountEl.classList.toggle("calibrating", !!state.calibrating);
+      mainCard.classList.toggle("occupied", n > 0 && !state.calibrating);
+      btnCalib.disabled = !!state.calibrating;
+      btnCalib.textContent = state.calibrating ? "Calibrating…" : "Calibrate Empty Room (10s)";
+
+      oomBadgeEl.classList.toggle("visible", !!state.oom_flag);
+
+      if (modeSelect.value !== state.mode) modeSelect.value = state.mode;
+      comRow.style.display = state.mode === "esp32_csi" ? "flex" : "none";
+      demoBar.classList.toggle("visible", state.mode === "widar_demo");
+      currentDemoOccupied = !!state.demo_occupied;
+      btnDemoToggle.textContent = currentDemoOccupied ? "Simulate Room Empty" : "Simulate Person Entering";
+
+      scoreVal.textContent = Number(state.current_score || 0).toFixed(2);
+      threshVal.textContent = Number(state.threshold || 1.65).toFixed(2);
+      calibBadge.textContent = state.calibrated_at ? `Calibrated at ${state.calibrated_at}` : "Auto baseline";
+
+      if (state.serial_error) {
+        errBox.textContent = state.serial_error;
+        errBox.classList.add("visible");
+      } else {
+        errBox.classList.remove("visible");
+      }
+
+      drawSpark(state.score_history || [], state.threshold || 1.65);
+
+      const aps = state.aps || [];
+      if (aps.length === 0) {
+        apBody.innerHTML = '<tr><td colspan="4" style="color:#9ca3af;">No access points reported yet</td></tr>';
+      } else {
+        apBody.innerHTML = aps.map(ap => `
+          <tr>
+            <td><strong>${ap.ssid || "AP"}</strong></td>
+            <td>${ap.rssi} dBm (${ap.signal_pct}%)</td>
+            <td>${ap.baseline_dbm ?? ap.rssi} dBm</td>
+            <td style="color:${Math.abs(ap.delta_db || 0) >= 2 ? '#059669' : '#6b7280'};font-weight:600;">
+              ${(ap.delta_db >= 0 ? "+" : "") + (ap.delta_db ?? 0)} dB
+            </td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    function connectWS() {
+      const proto = location.protocol === "https:" ? "wss" : "ws";
+      const ws = new WebSocket(`${proto}://${location.host}/ws`);
+      ws.onopen = () => {
+        connDotEl.classList.remove("offline");
+      };
+      ws.onmessage = (ev) => {
+        try { render(JSON.parse(ev.data)); } catch (_) {}
+      };
+      ws.onclose = () => {
+        connDotEl.classList.add("offline");
+        metaTextEl.textContent = "Reconnecting…";
+        setTimeout(connectWS, 1500);
+      };
+    }
+
+    connectWS();
+  </script>
+</body>
+</html>
